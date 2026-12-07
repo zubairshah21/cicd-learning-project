@@ -28,12 +28,12 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
-    test:
+  test:
     name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04 # pinned: Python 3.9 isn't available on newer Ubuntu runners
     needs: lint # only test if lint passed
     strategy:
-      fail-fast: false
+      fail-fast: false # let every version finish, even if one fails
       matrix:
         python-version: ["3.9", "3.12", "3.13"]
     steps:
